@@ -45,6 +45,7 @@ function ResponsiveUI() {
 
     return matchesLocation && matchesType
   })
+  const visibleProperties = searched ? filteredProperties : properties
 
   function handleSearch(event) {
     event.preventDefault()
@@ -55,10 +56,16 @@ function ResponsiveUI() {
     setMenuOpen(false)
   }
 
+  function handleMenuKeyDown(event) {
+    if (event.key === 'Escape') {
+      closeMenu()
+    }
+  }
+
   return (
     <div className="rentsmart-app">
       <header className="header">
-        <nav className="navbar container">
+        <nav className="navbar container" aria-label="Primary navigation">
           <a href="#home" className="logo" onClick={closeMenu}>
             Rent<span>Smart</span>
           </a>
@@ -69,16 +76,18 @@ function ResponsiveUI() {
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={menuOpen}
             aria-controls="rentSmartNav"
-            onClick={() => setMenuOpen(!menuOpen)}
+            onClick={() => setMenuOpen((isOpen) => !isOpen)}
+            onKeyDown={handleMenuKeyDown}
           >
-            <span></span>
-            <span></span>
-            <span></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
           </button>
 
           <div
             className={`nav-links ${menuOpen ? 'active' : ''}`}
             id="rentSmartNav"
+            onKeyDown={handleMenuKeyDown}
           >
             <a href="#home" onClick={closeMenu}>Home</a>
             <a href="#properties" onClick={closeMenu}>Find Houses</a>
@@ -92,10 +101,10 @@ function ResponsiveUI() {
       </header>
 
       <main>
-        <section className="hero" id="home">
+        <section className="hero" id="home" aria-labelledby="home-title">
           <div className="container hero-content">
             <p className="eyebrow">WELCOME TO RENTSMART</p>
-            <h1>
+            <h1 id="home-title">
               Find a Home.<br />
               <span>Manage with Ease.</span>
             </h1>
@@ -109,16 +118,21 @@ function ResponsiveUI() {
           </div>
         </section>
 
-        <section className="search-section container">
+        <section className="search-section container" aria-labelledby="search-title">
           <div className="search-heading">
-            <h2>Find Your Next Home</h2>
+            <h2 id="search-title">Find Your Next Home</h2>
             <p>Start your search for a comfortable place to live.</p>
           </div>
 
-          <form className="search-form" onSubmit={handleSearch}>
-            <label>
+          <form
+            className="search-form"
+            onSubmit={handleSearch}
+            aria-label="Search rental properties"
+          >
+            <label htmlFor="property-location">
               Location
               <input
+                id="property-location"
                 type="text"
                 placeholder="Enter preferred location"
                 value={location}
@@ -126,9 +140,10 @@ function ResponsiveUI() {
               />
             </label>
 
-            <label>
+            <label htmlFor="property-type">
               Property Type
               <select
+                id="property-type"
                 value={type}
                 onChange={(event) => setType(event.target.value)}
               >
@@ -145,19 +160,27 @@ function ResponsiveUI() {
           </form>
         </section>
 
-        <section className="properties-section container" id="properties">
+        <section
+          className="properties-section container"
+          id="properties"
+          aria-labelledby="properties-title"
+        >
           <div className="section-heading">
             <div>
               <p className="eyebrow">EXPLORE RENTALS</p>
-              <h2>Featured Properties</h2>
+              <h2 id="properties-title">Featured Properties</h2>
               <p>Explore some available rental options.</p>
             </div>
           </div>
 
           <div className="property-grid">
-            {(searched ? filteredProperties : properties).map((property) => (
+            {visibleProperties.map((property) => (
               <article className="property-card" key={property.id}>
-                <div className={`property-image ${property.image}`}>
+                <div
+                  className={`property-image ${property.image}`}
+                  role="img"
+                  aria-label={`${property.name} property illustration`}
+                >
                   <span className="property-tag">{property.type}</span>
                 </div>
 
@@ -169,25 +192,29 @@ function ResponsiveUI() {
                     <strong>
                       KSh {property.price} <small>/ month</small>
                     </strong>
-                    <a href="#contact">View Details</a>
+                    <a href="#contact" aria-label={`Contact us about ${property.name}`}>
+                      View Details
+                    </a>
                   </div>
                 </div>
               </article>
             ))}
           </div>
 
-          {searched && filteredProperties.length === 0 && (
-            <p className="no-results">
-              No matching properties found. Try another search.
-            </p>
-          )}
+          <p className="no-results" role="status" aria-live="polite" aria-atomic="true">
+            {searched
+              ? visibleProperties.length === 0
+                ? 'No matching properties found. Try another search.'
+                : `${visibleProperties.length} ${visibleProperties.length === 1 ? 'property' : 'properties'} found.`
+              : ''}
+          </p>
         </section>
 
-        <section className="about-section" id="about">
+        <section className="about-section" id="about" aria-labelledby="about-title">
           <div className="container about-content">
             <div>
               <p className="eyebrow">ABOUT RENTSMART</p>
-              <h2>Making House Hunting Easier</h2>
+              <h2 id="about-title">Making House Hunting Easier</h2>
             </div>
             <p>
               RentSmart is designed to make finding rental properties
@@ -197,8 +224,8 @@ function ResponsiveUI() {
           </div>
         </section>
 
-        <section className="contact-section container" id="contact">
-          <h2>Ready to Find Your Home?</h2>
+        <section className="contact-section container" id="contact" aria-labelledby="contact-title">
+          <h2 id="contact-title">Ready to Find Your Home?</h2>
           <p>Start exploring rental options with RentSmart.</p>
           <a href="#properties" className="primary-button">
             Browse Properties
@@ -209,7 +236,7 @@ function ResponsiveUI() {
       <footer className="footer">
         <div className="container footer-grid">
           <div>
-            <a href="#home" className="logo footer-logo">
+            <a href="#home" className="logo footer-logo" onClick={closeMenu}>
               Rent<span>Smart</span>
             </a>
             <p>Find a Home. Manage with Ease.</p>

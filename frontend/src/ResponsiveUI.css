@@ -5,498 +5,505 @@
   text-align: left;
 }
 
-@scope (.rentsmart-app) {
-
-/* GENERAL */
-* {
-  margin: 0;
-  padding: 0;
+/* Keep the reset and every component rule inside RentSmart. */
+.rentsmart-app,
+.rentsmart-app * {
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
+.rentsmart-app * {
+  margin: 0;
+  padding: 0;
 }
 
-body {
-  font-family: Arial, Helvetica, sans-serif;
-  color: #1b2923;
-  line-height: 1.6;
-  overflow-x: hidden;
+.rentsmart-app h1,
+.rentsmart-app h2,
+.rentsmart-app h3 {
+  color: inherit;
+  font-family: inherit;
+  font-weight: inherit;
+  letter-spacing: normal;
 }
 
-.container {
+.rentsmart-app .container {
   width: min(1120px, 90%);
-  margin: auto;
+  margin-inline: auto;
 }
 
-a {
+.rentsmart-app a {
   text-decoration: none;
 }
 
 /* NAVIGATION */
-.header {
-  background: #fff;
+.rentsmart-app .header {
   position: sticky;
   top: 0;
   z-index: 1000;
-  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  background: #fff;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
 }
 
-.navbar {
-  min-height: 75px;
+.rentsmart-app .navbar {
+  position: relative;
   display: flex;
+  min-height: 75px;
   align-items: center;
   justify-content: space-between;
 }
 
-.logo {
+.rentsmart-app .logo {
+  color: #183c30;
   font-size: 27px;
   font-weight: 800;
-  color: #183c30;
 }
 
-.logo span {
+.rentsmart-app .logo span {
   color: #20936b;
 }
 
-.nav-links {
+.rentsmart-app .nav-links {
   display: flex;
   align-items: center;
   gap: 28px;
 }
 
-.nav-links a {
+.rentsmart-app .nav-links a {
   color: #25372f;
   font-weight: 600;
 }
 
-.nav-links a:hover {
+.rentsmart-app .nav-links a:hover {
   color: #20936b;
 }
 
-.nav-links .nav-button {
-  background: #176b52;
-  color: white;
+.rentsmart-app .nav-links .nav-button {
   padding: 11px 18px;
   border-radius: 6px;
+  background: #176b52;
+  color: #fff;
 }
 
-.menu-toggle {
+.rentsmart-app .menu-toggle {
   display: none;
-  background: none;
+  padding: 8px;
   border: 1px solid #ddd;
   border-radius: 6px;
-  padding: 8px;
+  background: transparent;
   cursor: pointer;
 }
 
-.menu-toggle span {
+.rentsmart-app .menu-toggle span {
   display: block;
   width: 23px;
   height: 2px;
+  margin-block: 5px;
   background: #183c30;
-  margin: 5px 0;
 }
 
 /* HERO */
-.hero {
+.rentsmart-app .hero {
+  padding-block: 100px;
   background: linear-gradient(110deg, #e8f4ed, #f7faf7);
-  padding: 100px 0;
 }
 
-.hero-content {
+.rentsmart-app .hero-content {
   text-align: center;
 }
 
-.eyebrow {
+.rentsmart-app .eyebrow {
+  margin-bottom: 12px;
   color: #18805d;
   font-size: 13px;
-  font-weight: bold;
+  font-weight: 700;
   letter-spacing: 2px;
-  margin-bottom: 12px;
 }
 
-.hero h1 {
-  font-size: clamp(36px, 6vw, 60px);
-  line-height: 1.15;
+.rentsmart-app .hero h1 {
   margin-bottom: 20px;
+  font-size: clamp(36px, 6vw, 60px);
+  font-weight: 700;
+  line-height: 1.15;
 }
 
-.hero h1 span {
+.rentsmart-app .hero h1 span {
   color: #18805d;
 }
 
-.hero-description {
+.rentsmart-app .hero-description {
   max-width: 570px;
   margin: 0 auto 28px;
-  color: #627068;
+  color: #526159;
   font-size: 17px;
 }
 
-.primary-button {
+.rentsmart-app .primary-button {
   display: inline-block;
-  border: none;
+  padding: 13px 22px;
+  border: 0;
   border-radius: 7px;
   background: #176b52;
-  color: white;
-  padding: 13px 22px;
-  font-weight: bold;
+  color: #fff;
+  font-weight: 700;
   cursor: pointer;
 }
 
-.primary-button:hover {
+.rentsmart-app .primary-button:hover {
   background: #10513e;
 }
 
 /* SEARCH */
-.search-section {
-  padding: 65px 0;
+.rentsmart-app .search-section {
+  padding-block: 65px;
 }
 
-.search-heading {
+.rentsmart-app .search-heading {
   margin-bottom: 22px;
 }
 
-.search-heading h2,
-.section-heading h2,
-.about-content h2,
-.contact-section h2 {
-  font-size: clamp(25px, 4vw, 34px);
+.rentsmart-app .search-heading h2,
+.rentsmart-app .section-heading h2,
+.rentsmart-app .about-content h2,
+.rentsmart-app .contact-section h2 {
   margin-bottom: 8px;
+  font-size: clamp(25px, 4vw, 34px);
+  font-weight: 700;
+  line-height: 1.2;
 }
 
-.search-heading p,
-.section-heading p {
-  color: #69766f;
+.rentsmart-app .search-heading p,
+.rentsmart-app .section-heading p {
+  color: #59675f;
 }
 
-.search-form {
+.rentsmart-app .search-form {
   display: grid;
   grid-template-columns: 1fr 1fr auto;
-  gap: 16px;
   align-items: end;
+  gap: 16px;
   padding: 24px;
-  background: white;
   border: 1px solid #e4ebe6;
   border-radius: 12px;
-  box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+  background: #fff;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
 }
 
-.search-form label {
+.rentsmart-app .search-form label {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  font-weight: 600;
   font-size: 14px;
+  font-weight: 600;
 }
 
-.search-form input,
-.search-form select {
+.rentsmart-app .search-form input,
+.rentsmart-app .search-form select {
   width: 100%;
   min-height: 46px;
   padding: 10px;
   border: 1px solid #d6dfd9;
   border-radius: 6px;
+  background: #fff;
+  color: #1b2923;
   font: inherit;
 }
 
 /* PROPERTY CARDS */
-.properties-section {
-  padding: 35px 0 75px;
+.rentsmart-app .properties-section {
+  padding-block: 35px 75px;
 }
 
-.section-heading {
+.rentsmart-app .section-heading {
   margin-bottom: 25px;
 }
 
-.property-grid {
+.rentsmart-app .property-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
 }
 
-.property-card {
+.rentsmart-app .property-card {
   min-width: 0;
   overflow: hidden;
   border: 1px solid #e4ebe6;
   border-radius: 12px;
-  background: white;
-  box-shadow: 0 5px 18px rgba(0,0,0,0.05);
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.05);
 }
 
-.property-image {
-  height: 210px;
+.rentsmart-app .property-image {
   position: relative;
+  height: 210px;
   background-color: #dcebe2;
-  background-size: cover;
   background-position: center;
+  background-size: cover;
 }
 
-.image-one {
+.rentsmart-app .image-one {
   background-image: linear-gradient(135deg, #c2d9ca, #7ca88e);
 }
 
-.image-two {
+.rentsmart-app .image-two {
   background-image: linear-gradient(135deg, #d8d0b9, #a89a79);
 }
 
-.image-three {
+.rentsmart-app .image-three {
   background-image: linear-gradient(135deg, #d4e1e9, #8ba6b5);
 }
 
-.property-tag {
+.rentsmart-app .property-tag {
   position: absolute;
   top: 14px;
   left: 14px;
   padding: 6px 12px;
-  background: white;
-  color: #176b52;
   border-radius: 20px;
+  background: #fff;
+  color: #176b52;
   font-size: 12px;
-  font-weight: bold;
+  font-weight: 700;
 }
 
-.property-info {
+.rentsmart-app .property-info {
   padding: 20px;
 }
 
-.property-info h3 {
-  font-size: 19px;
+.rentsmart-app .property-info h3 {
   margin-bottom: 5px;
+  font-size: 19px;
+  font-weight: 700;
 }
 
-.property-location {
-  color: #758078;
+.rentsmart-app .property-location {
   margin-bottom: 18px;
-}
-
-.property-bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.property-bottom strong {
-  color: #176b52;
-}
-
-.property-bottom small {
-  color: #7a857e;
-  font-weight: normal;
-}
-
-.property-bottom a {
-  color: #176b52;
-  font-weight: bold;
-  font-size: 13px;
-}
-
-.no-results {
-  padding: 25px 0;
-  color: #69766f;
-}
-
-/* ABOUT */
-.about-section {
-  background: #edf5ef;
-  padding: 65px 0;
-}
-
-.about-content {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 45px;
-  align-items: center;
-}
-
-.about-content p:last-child {
   color: #59675f;
 }
 
+.rentsmart-app .property-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.rentsmart-app .property-bottom strong {
+  color: #176b52;
+}
+
+.rentsmart-app .property-bottom small {
+  color: #59675f;
+  font-weight: 400;
+}
+
+.rentsmart-app .property-bottom a {
+  color: #176b52;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.rentsmart-app .no-results {
+  padding-block: 25px;
+  color: #4f5c55;
+}
+
+/* ABOUT */
+.rentsmart-app .about-section {
+  padding-block: 65px;
+  background: #edf5ef;
+}
+
+.rentsmart-app .about-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 45px;
+}
+
+.rentsmart-app .about-content > p {
+  color: #46564d;
+}
+
 /* CONTACT */
-.contact-section {
-  padding: 70px 0;
+.rentsmart-app .contact-section {
+  padding-block: 70px;
   text-align: center;
 }
 
-.contact-section p {
-  color: #69766f;
+.rentsmart-app .contact-section p {
   margin-bottom: 22px;
+  color: #59675f;
 }
 
 /* FOOTER */
-.footer {
+.rentsmart-app .footer {
   background: #102b23;
-  color: white;
+  color: #fff;
 }
 
-.footer-grid {
+.rentsmart-app .footer-grid {
   display: grid;
   grid-template-columns: 2fr 1fr 1fr;
   gap: 40px;
-  padding: 50px 0;
+  padding-block: 50px;
 }
 
-.footer-logo {
+.rentsmart-app .footer-logo {
   display: inline-block;
-  color: white;
   margin-bottom: 12px;
+  color: #fff;
 }
 
-.footer-grid p {
-  color: #c5d4cd;
+.rentsmart-app .footer-grid p {
+  color: #d5e0da;
 }
 
-.footer-grid h3 {
+.rentsmart-app .footer-grid h3 {
   margin-bottom: 14px;
+  font-weight: 700;
 }
 
-.footer-grid > div:not(:first-child) {
+.rentsmart-app .footer-grid > div:not(:first-child) {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 10px;
 }
 
-.footer-grid a:not(.logo) {
-  color: #c5d4cd;
+.rentsmart-app .footer-grid a:not(.logo) {
+  color: #d5e0da;
 }
 
-.footer-grid a:hover {
-  color: white;
+.rentsmart-app .footer-grid a:hover {
+  color: #fff;
 }
 
-.footer-bottom {
-  border-top: 1px solid #345047;
+.rentsmart-app .footer-bottom {
   padding: 18px;
-  text-align: center;
-  color: #c5d4cd;
+  border-top: 1px solid #456057;
+  color: #d5e0da;
   font-size: 14px;
+  text-align: center;
 }
 
 /* TABLETS */
 @media (max-width: 900px) {
-  .nav-links {
+  .rentsmart-app .nav-links {
     gap: 15px;
   }
 
-  .property-grid {
+  .rentsmart-app .property-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .search-form {
+  .rentsmart-app .search-form {
     grid-template-columns: 1fr 1fr;
   }
 
-  .search-form button {
+  .rentsmart-app .search-form button {
     grid-column: 1 / -1;
   }
 }
 
 /* MOBILE */
 @media (max-width: 700px) {
-  .navbar {
+  .rentsmart-app .navbar {
     min-height: 65px;
   }
 
-  .menu-toggle {
+  .rentsmart-app .menu-toggle {
     display: block;
   }
 
-  .nav-links {
-    display: none;
+  .rentsmart-app .nav-links {
     position: absolute;
     top: 100%;
+    right: 0;
     left: 0;
+    display: none;
     width: 100%;
     padding: 15px 5% 20px;
-    background: white;
     flex-direction: column;
     align-items: stretch;
     gap: 0;
-    box-shadow: 0 8px 15px rgba(0,0,0,0.08);
+    background: #fff;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.08);
   }
 
-  .nav-links.active {
+  .rentsmart-app .nav-links.active {
     display: flex;
   }
 
-  .nav-links a {
+  .rentsmart-app .nav-links a {
     padding: 12px 5px;
   }
 
-  .nav-links .nav-button {
-    text-align: center;
+  .rentsmart-app .nav-links .nav-button {
     margin-top: 8px;
+    text-align: center;
   }
 
-  .hero {
-    padding: 75px 0;
+  .rentsmart-app .hero {
+    padding-block: 75px;
   }
 
-  .search-form {
+  .rentsmart-app .search-form {
     grid-template-columns: 1fr;
     padding: 18px;
   }
 
-  .search-form button {
-    grid-column: auto;
+  .rentsmart-app .search-form button {
     width: 100%;
+    grid-column: auto;
   }
 
-  .property-grid {
+  .rentsmart-app .property-grid {
     grid-template-columns: 1fr;
   }
 
-  .property-image {
+  .rentsmart-app .property-image {
     height: 220px;
   }
 
-  .about-content {
+  .rentsmart-app .about-content {
     grid-template-columns: 1fr;
     gap: 18px;
   }
 
-  .footer-grid {
+  .rentsmart-app .footer-grid {
     grid-template-columns: 1fr 1fr;
     gap: 28px;
   }
 
-  .footer-grid > div:first-child {
+  .rentsmart-app .footer-grid > div:first-child {
     grid-column: 1 / -1;
   }
 }
 
 /* SMALL PHONES */
 @media (max-width: 380px) {
-  .logo {
+  .rentsmart-app .logo {
     font-size: 23px;
   }
 
-  .footer-grid {
+  .rentsmart-app .footer-grid {
     grid-template-columns: 1fr;
   }
 
-  .footer-grid > div:first-child {
+  .rentsmart-app .footer-grid > div:first-child {
     grid-column: auto;
   }
 
-  .property-bottom {
+  .rentsmart-app .property-bottom {
     align-items: flex-start;
     flex-direction: column;
   }
 }
 
 /* ACCESSIBILITY */
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-select:focus-visible {
-  outline: 3px solid #e5a83b;
+.rentsmart-app a:focus-visible,
+.rentsmart-app button:focus-visible,
+.rentsmart-app input:focus-visible,
+.rentsmart-app select:focus-visible {
+  outline: 3px solid #9a5a00;
   outline-offset: 3px;
-}
-
 }
