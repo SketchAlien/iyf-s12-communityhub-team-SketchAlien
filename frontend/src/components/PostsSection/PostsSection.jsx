@@ -7,6 +7,8 @@ const INITIAL_LISTINGS = [
     title: 'Spacious 2-Bedroom Apartment',
     area: 'Kilimani, Nairobi',
     price: 'Ksh 45,000 / mo',
+    bedrooms: 2,
+    photo: 'https://placehold.co/600x400?text=2+Bedroom+Apartment',
     description: 'Well-lit living room, reliable borehole water, 24/7 security, and dedicated parking.',
     contact: '0712 345 678',
     author: 'Grace S.',
@@ -17,6 +19,8 @@ const INITIAL_LISTINGS = [
     title: 'Modern Studio / Bedsitter',
     area: 'Roysambu, Nairobi',
     price: 'Ksh 14,000 / mo',
+    bedrooms: 1,
+    photo: 'https://placehold.co/600x400?text=Studio',
     description: 'Tiled floors, instant hot shower, token meter, and 5 minutes from the main stage.',
     contact: '0723 987 654',
     author: 'Datavyb Verified',
@@ -32,6 +36,8 @@ export default function PostsSection() {
   const [title, setTitle] = useState('');
   const [area, setArea] = useState('');
   const [price, setPrice] = useState('');
+  const [bedrooms, setBedrooms] = useState('');
+  const [photo, setPhoto] = useState('');
   const [contact, setContact] = useState('');
   const [description, setDescription] = useState('');
 
@@ -44,6 +50,8 @@ export default function PostsSection() {
       title: title.trim(),
       area: area.trim(),
       price: price.trim(),
+      bedrooms: Number(bedrooms),
+      photo: photo.trim() || 'https://placehold.co/600x400?text=No+Photo',
       description: description.trim(),
       contact: contact.trim() || 'DM via RentSmart',
       author: 'Community Member',
@@ -56,6 +64,8 @@ export default function PostsSection() {
     setTitle('');
     setArea('');
     setPrice('');
+    setBedrooms('');
+    setPhoto('');
     setContact('');
     setDescription('');
   };
@@ -128,6 +138,32 @@ export default function PostsSection() {
           </div>
         </div>
 
+        <div className="form-grid">
+          <div className="form-group">
+            <label htmlFor="post-bedrooms">Bedrooms *</label>
+            <input
+              id="post-bedrooms"
+              type="number"
+              min="0"
+              placeholder="e.g., 2"
+              value={bedrooms}
+              onChange={(e) => setBedrooms(e.target.value)}
+              required
+            />
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="post-photo">Photo URL</label>
+            <input
+              id="post-photo"
+              type="url"
+              placeholder="https://..."
+              value={photo}
+              onChange={(e) => setPhoto(e.target.value)}
+            />
+          </div>
+        </div>
+
         <div className="form-group">
           <label htmlFor="post-desc">House Description *</label>
           <textarea
@@ -163,11 +199,15 @@ export default function PostsSection() {
         <div className="posts-list">
           {filteredPosts.map((post) => (
             <article key={post.id} className="post-card">
+              <img className="post-photo" src={post.photo} alt={post.title} />
               <div className="post-top">
                 <h4 className="post-title">{post.title}</h4>
                 <span className="post-price">{post.price}</span>
               </div>
               <p className="post-location">📍 {post.area}</p>
+              <p className="post-bedrooms">
+                🛏️ {post.bedrooms} {post.bedrooms === 1 ? 'bedroom' : 'bedrooms'}
+              </p>
               <p className="post-desc">{post.description}</p>
               <div className="post-footer">
                 <span>
@@ -181,4 +221,4 @@ export default function PostsSection() {
       )}
     </section>
   );
-}
+                                        }
