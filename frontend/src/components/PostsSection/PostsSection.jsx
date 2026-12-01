@@ -220,5 +220,5 @@ export default function PostsSection() {
         </div>
       )}
     </section>
-  );
-                                        }
+    );
+}
