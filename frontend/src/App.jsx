@@ -1,9 +1,11 @@
 import React from 'react';
-import LoginRegister from './Auth/LoginRegister'; // Adjust path if your folder is direct in src
+import LoginRegister from './Auth/LoginRegister';
+import ResponsiveUI from './ResponsiveUI';
 
 function App() {
   return (
     <div>
+      <ResponsiveUI />
       <LoginRegister />
     </div>
   );
