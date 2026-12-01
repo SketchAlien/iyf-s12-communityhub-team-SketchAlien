@@ -1,7 +1,14 @@
-import ResponsiveUI from './ResponsiveUI.jsx'
+import React from 'react';
+import LoginRegister from './Auth/LoginRegister';
+import ResponsiveUI from './ResponsiveUI';
 
 function App() {
-  return <ResponsiveUI />
+  return (
+    <div>
+      <ResponsiveUI />
+      <LoginRegister />
+    </div>
+  );
 }
 
-export default App
+export default App;
