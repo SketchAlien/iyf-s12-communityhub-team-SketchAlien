@@ -6,7 +6,6 @@ import Login from './pages/Login';
 import Profile from './pages/Profile';
 import Listings from './pages/Listings';
 import Comments from './pages/Comments';
-import './ResponsiveUI.css';
 
 function App() {
   return (
