@@ -1,0 +1,244 @@
+.neumo-wrapper {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #e4ebf5;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  padding: 20px;
+}
+
+.neumo-card {
+  width: 100%;
+  max-width: 420px;
+  background: #e4ebf5;
+  padding: 40px 30px;
+  border-radius: 20px;
+  box-shadow: 9px 9px 16px #cbced1, -9px -9px 16px #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lock-icon-box {
+  width: 60px;
+  height: 60px;
+  background: #e4ebf5;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: inset 4px 4px 8px #cbced1, inset -4px -4px 8px #ffffff;
+  color: #3498db;
+  margin-bottom: 20px;
+}
+
+.neumo-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.neumo-header h2 {
+  color: #333;
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.neumo-header p {
+  color: #82868b;
+  font-size: 13px;
+}
+
+.role-selector {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 4px;
+  width: 100%;
+}
+
+.role-btn {
+  flex: 1;
+  padding: 10px 12px;
+  background: #e4ebf5;
+  border: none;
+  border-radius: 20px;
+  box-shadow: 4px 4px 8px #cbced1, -4px -4px 8px #ffffff;
+  color: #666;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.role-btn.active {
+  box-shadow: inset 3px 3px 6px #cbced1, inset -3px -3px 6px #ffffff;
+  color: #3498db;
+}
+
+.neumo-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.neumo-input-box {
+  width: 100%;
+}
+
+.neumo-input-box input {
+  width: 100%;
+  padding: 14px 18px;
+  background: #e4ebf5;
+  border: none;
+  outline: none;
+  border-radius: 30px;
+  box-shadow: inset 4px 4px 8px #cbced1, inset -4px -4px 8px #ffffff;
+  font-size: 14px;
+  color: #333;
+  transition: all 0.2s ease;
+}
+
+.neumo-input-box input::placeholder {
+  color: #9ba1a6;
+}
+
+.neumo-input-box input:focus {
+  box-shadow: inset 6px 6px 10px #cbced1, inset -6px -6px 10px #ffffff;
+}
+
+/* Password Box & Toggle Button Positioning */
+.password-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.password-box input {
+  padding-right: 50px;
+}
+
+.eye-toggle-btn {
+  position: absolute;
+  right: 18px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #3498db;
+  font-weight: 600;
+  font-size: 12px;
+  padding: 4px;
+  transition: color 0.2s ease;
+}
+
+.eye-toggle-btn:hover {
+  color: #2980b9;
+  text-decoration: underline;
+}
+
+.form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: #666;
+  padding: 0 5px;
+}
+
+.remember-me {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.forgot-link {
+  color: #3498db;
+  text-decoration: none;
+}
+
+.forgot-link:hover {
+  text-decoration: underline;
+}
+
+.neumo-btn {
+  width: 100%;
+  padding: 14px;
+  background: #e4ebf5;
+  border: none;
+  border-radius: 30px;
+  box-shadow: 6px 6px 12px #cbced1, -6px -6px 12px #ffffff;
+  color: #3498db;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  transition: all 0.2s ease;
+  margin-top: 8px;
+}
+
+.neumo-btn:hover {
+  color: #2980b9;
+  box-shadow: 4px 4px 8px #cbced1, -4px -4px 8px #ffffff;
+}
+
+.neumo-btn:active {
+  box-shadow: inset 3px 3px 6px #cbced1, inset -3px -3px 6px #ffffff;
+}
+
+.neumo-footer {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 13px;
+  color: #777;
+}
+
+.switch-link {
+  background: none;
+  border: none;
+  color: #3498db;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+}
+
+.switch-link:hover {
+  text-decoration: underline;
+}
+
+.password-criteria {
+  background: #e4ebf5;
+  padding: 12px 15px;
+  border-radius: 12px;
+  box-shadow: inset 3px 3px 6px #cbced1, inset -3px -3px 6px #ffffff;
+  font-size: 12px;
+  color: #555;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.password-criteria p {
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #333;
+}
+
+.password-criteria ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.password-criteria li {
+  margin-bottom: 4px;
+}
+
+.password-criteria li.met {
+  color: #27ae60;
+}
+
+.password-criteria li.unmet {
+  color: #e74c3c;
+}

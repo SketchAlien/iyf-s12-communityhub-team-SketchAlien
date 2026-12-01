@@ -1,12 +1,55 @@
-import PostsSection from './components/PostsSection';
+import React from 'react';
+import LoginRegister from './Auth/LoginRegister';
+import ResponsiveUI from './ResponsiveUI';
+import PostsSection from './components/PostsSection/PostsSection';
 
 function App() {
   return (
-    <main>
+    <div>
+      <ResponsiveUI />
+      <LoginRegister />
       <PostsSection />
-    </main>
+    </div>
   );
 }
 
 export default App;
+
+
+
+  
+ 
+
+
+
+
+
+
+    
+      
+      
+      
+
+  
+
+
+
+    
+  
+
+
+
+
+
+
+
+
+
+
+
+    
+      
+      
+    
+
 
