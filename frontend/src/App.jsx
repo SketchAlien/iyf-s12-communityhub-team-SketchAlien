@@ -1,4 +1,3 @@
-import React from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Home from './pages/Home';
@@ -7,9 +6,11 @@ import Login from './pages/Login';
 import Profile from './pages/Profile';
 import Listings from './pages/Listings';
 import Comments from './pages/Comments';
+import './ResponsiveUI.css';
 
 function App() {
   return (
+    <div className="rentsmart-app">
     <BrowserRouter>
       <Navbar />
       <Routes>
@@ -21,6 +22,7 @@ function App() {
         <Route path="/comments" element={<Comments />} />
       </Routes>
     </BrowserRouter>
+    </div>
   );
 }
 
