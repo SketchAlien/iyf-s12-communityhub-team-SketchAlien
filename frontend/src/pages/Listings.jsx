@@ -1,5 +1,9 @@
-
 function Listings() {
-  return <h2>Register Page - Coming Soon</h2>
+    return (
+        <div>
+            <h2>Listings Page</h2>
+        </div>
+    );
 }
-export default Listings
+
+export default Listings;
