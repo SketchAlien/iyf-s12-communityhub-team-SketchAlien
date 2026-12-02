@@ -1,9 +1,7 @@
+import LoginRegister from '../Auth/LoginRegister';
+
 function Login() {
-    return (
-        <div>
-            <h2>Login Page - Coming Soon</h2>
-        </div>
-    );
+  return <LoginRegister key="login" initialIsRegister={false} />;
 }
 
 export default Login;

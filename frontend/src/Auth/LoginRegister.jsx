@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import './LoginRegister.css';
 
-export default function LoginRegister() {
-  const [isRegister, setIsRegister] = useState(false);
+export default function LoginRegister({ initialIsRegister = false }) {
+  const [isRegister, setIsRegister] = useState(initialIsRegister);
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',
@@ -49,8 +49,8 @@ export default function LoginRegister() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-  const email = formData.email.trim().toLowerCase();
-  setIsLoading(true);  
+    const email = formData.email.trim().toLowerCase();
+    setIsLoading(true);
 
     if (isRegister) {
       if (!isPasswordStrong()) {
@@ -70,13 +70,13 @@ export default function LoginRegister() {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             name: formData.fullName,
-            email: formData.email,
+            email,
             password: formData.password,
             role: formData.role,
           }),
         });
 
-        const data = await response.json();
+        const data = await response.json().catch(() => ({}));
 
         if (response.ok) {
           alert('Registration successful! Please log in.');
@@ -87,15 +87,16 @@ export default function LoginRegister() {
       } catch (err) {
         console.error('Network error:', err);
         alert('Unable to connect to the backend server.');
+      } finally {
+        setIsLoading(false);
       }
-
     } else {
       try {
         const response = await fetch(`${API_URL}/api/auth/login`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            email: formData.email,
+            email,
             password: formData.password,
           }),
         });
@@ -164,16 +165,16 @@ export default function LoginRegister() {
 
           {/* Main Password field with toggle */}
           <div className="neumo-input-box password-box">
-            <input 
-              type={showPassword ? 'text' : 'password'} 
-              name="password" 
-              placeholder="Password" 
-              value={formData.password} 
-              onChange={handleChange} 
-              required 
+            <input
+              type={showPassword ? 'text' : 'password'}
+              name="password"
+              placeholder="Password"
+              value={formData.password}
+              onChange={handleChange}
+              required
             />
-            <button 
-              type="button" 
+            <button
+              type="button"
               className="eye-toggle-btn"
               onClick={() => setShowPassword(!showPassword)}
             >
@@ -197,16 +198,16 @@ export default function LoginRegister() {
           {/* Confirm Password field with toggle */}
           {isRegister && (
             <div className="neumo-input-box password-box">
-              <input 
-                type={showConfirmPassword ? 'text' : 'password'} 
-                name="confirmPassword" 
-                placeholder="Confirm Password" 
-                value={formData.confirmPassword} 
-                onChange={handleChange} 
-                required 
+              <input
+                type={showConfirmPassword ? 'text' : 'password'}
+                name="confirmPassword"
+                placeholder="Confirm Password"
+                value={formData.confirmPassword}
+                onChange={handleChange}
+                required
               />
-              <button 
-                type="button" 
+              <button
+                type="button"
                 className="eye-toggle-btn"
                 onClick={() => setShowConfirmPassword(!showConfirmPassword)}
               >
@@ -224,8 +225,8 @@ export default function LoginRegister() {
             </div>
           )}
 
-          <button type="submit" className="neumo-btn">
-            {isRegister ? 'CREATE ACCOUNT' : 'Login'}
+          <button type="submit" className="neumo-btn" disabled={isLoading}>
+            {isLoading ? 'Please wait...' : isRegister ? 'CREATE ACCOUNT' : 'Login'}
           </button>
         </form>
 
