@@ -184,4 +184,3 @@ As a recap, the
 - Wycliffe: routes/listings.js
 - Zubeda: routes/comments.js
 
-***Note*** When the frontend and backend are merged, you can start pushig. You'll be informed when they're merged. In the meantime, plan how you'll build your issue, and can work on it locally till the front and backend are merged. 
