@@ -4,8 +4,11 @@
 - **GitHub:** @SketchAlien
 - **Features Owned:** Slice 1 (Setup), Slice 12 (Tests)
 - **PRs I opened:**
+  - PR #16 - Docs: Updated README.md: https://github.com/SketchAlien/iyf-s12-communityhub-team-SketchAlien/pull/16
+  - PR 15: - Docs: Updated CONTRIBUTORS.md:  - PR #16 - Docs: Updated README.md: https://github.com/SketchAlien/iyf-s12-communityhub-team-SketchAlien/pull/16
   - PR #14 - Setup, Navbar, styles folder, and backend structure: https://github.com/SketchAlien/iyf-s12-communityhub/pull/14
   - PR #13 - Docs: TEAMGUIDE.md: https://github.com/SketchAlien/iyf-s12-communityhub/pull/13
+ 
 
 ## Philken
 - **GitHub:** @oluochfilken
