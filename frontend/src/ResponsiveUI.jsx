@@ -38,9 +38,11 @@ function ResponsiveUI() {
   const [searched, setSearched] = useState(false)
 
   const filteredProperties = properties.filter((property) => {
-    const matchesLocation = property.searchLocation.includes(
-      location.trim().toLowerCase()
-    )
+    const normalizedSearch = location.trim().toLowerCase()
+    const searchableText =
+      `${property.searchLocation} ${property.name} ${property.location}`.toLowerCase()
+    const matchesLocation =
+      normalizedSearch === '' || searchableText.includes(normalizedSearch)
     const matchesType = type === 'all' || property.type === type
 
     return matchesLocation && matchesType
