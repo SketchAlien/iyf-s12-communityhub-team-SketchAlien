@@ -1,6 +1,8 @@
 import React from 'react';
-import LoginRegister from './Auth/LoginRegister';
+import './App.css';
+
 import ResponsiveUI from './ResponsiveUI';
+import LoginRegister from './Auth/LoginRegister';
 import PostsSection from './components/PostsSection/PostsSection';
 
 function App() {
@@ -12,4 +14,5 @@ function App() {
     </div>
   );
 }
+
 export default App;
