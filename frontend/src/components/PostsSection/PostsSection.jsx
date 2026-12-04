@@ -1,37 +1,16 @@
-import { useState } from 'react';
+
+import { useEffect, useState } from 'react';
 import './Posts.css';
 import Comment from '../Comment';
 
-const INITIAL_LISTINGS = [
-  {
-    id: 1,
-    title: 'Spacious 2-Bedroom Apartment',
-    area: 'Kilimani, Nairobi',
-    price: 'Ksh 45,000 / mo',
-    bedrooms: 2,
-    photo: 'https://placehold.co/600x400?text=2+Bedroom+Apartment',
-    description: 'Well-lit living room, reliable borehole water, 24/7 security, and dedicated parking.',
-    contact: '0712 345 678',
-    author: 'Grace S.',
-    createdAt: '2026-11-28',
-  },
-  {
-    id: 2,
-    title: 'Modern Studio / Bedsitter',
-    area: 'Roysambu, Nairobi',
-    price: 'Ksh 14,000 / mo',
-    bedrooms: 1,
-    photo: 'https://placehold.co/600x400?text=Studio',
-    description: 'Tiled floors, instant hot shower, token meter, and 5 minutes from the main stage.',
-    contact: '0723 987 654',
-    author: 'Datavyb Verified',
-    createdAt: '2026-11-27',
-  },
-];
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
 
 export default function PostsSection() {
-  const [posts, setPosts] = useState(INITIAL_LISTINGS);
+  const [posts, setPosts] = useState([]);
   const [searchArea, setSearchArea] = useState('');
+  const [loading, setLoading] = useState(true);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState('');
 
   // Form states
   const [title, setTitle] = useState('');
@@ -42,33 +21,91 @@ export default function PostsSection() {
   const [contact, setContact] = useState('');
   const [description, setDescription] = useState('');
 
-  const handleCreatePost = (e) => {
-    e.preventDefault();
-    if (!title.trim() || !area.trim() || !price.trim() || !description.trim()) return;
+  // Fetch listings from MongoDB through the backend
+  useEffect(() => {
+    const fetchListings = async () => {
+      try {
+        setError('');
 
-    const newListing = {
-      id: Date.now(),
-      title: title.trim(),
-      area: area.trim(),
-      price: price.trim(),
-      bedrooms: Number(bedrooms),
-      photo: photo.trim() || 'https://placehold.co/600x400?text=No+Photo',
-      description: description.trim(),
-      contact: contact.trim() || 'DM via RentSmart',
-      author: 'Community Member',
-      createdAt: new Date().toISOString().split('T')[0],
+        const response = await fetch(`${API_URL}/api/listings`);
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          throw new Error(result.message || 'Failed to load listings');
+        }
+
+        setPosts(result.data);
+      } catch (err) {
+        setError(err.message || 'Could not connect to the server.');
+      } finally {
+        setLoading(false);
+      }
     };
 
-    setPosts([newListing, ...posts]);
+    fetchListings();
+  }, []);
 
-    // Reset form
-    setTitle('');
-    setArea('');
-    setPrice('');
-    setBedrooms('');
-    setPhoto('');
-    setContact('');
-    setDescription('');
+  // Save a new listing to MongoDB
+  const handleCreatePost = async (e) => {
+    e.preventDefault();
+
+    if (
+      !title.trim() ||
+      !area.trim() ||
+      !price.trim() ||
+      bedrooms === '' ||
+      !description.trim()
+    ) {
+      return;
+    }
+
+    try {
+      setSubmitting(true);
+      setError('');
+
+      const newListing = {
+        title: title.trim(),
+        area: area.trim(),
+        price: price.trim(),
+        bedrooms: Number(bedrooms),
+        photo: photo.trim(),
+        contact: contact.trim(),
+        description: description.trim(),
+        author: 'Community Member',
+      };
+
+      const response = await fetch(`${API_URL}/api/listings`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(newListing),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || 'Failed to publish listing');
+      }
+
+      setPosts((previousPosts) => [
+        result.data,
+        ...previousPosts,
+      ]);
+
+      // Reset form after successful save
+      setTitle('');
+      setArea('');
+      setPrice('');
+      setBedrooms('');
+      setPhoto('');
+      setContact('');
+      setDescription('');
+    } catch (err) {
+      setError(err.message || 'Could not publish listing.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const filteredPosts = posts.filter(
@@ -81,8 +118,17 @@ export default function PostsSection() {
     <section className="posts-container">
       <div className="posts-header">
         <h2>RentSmart House Listings</h2>
-        <p>Browse verified apartments and houses or post a vacant unit in your area.</p>
+        <p>
+          Browse verified apartments and houses or post a vacant unit
+          in your area.
+        </p>
       </div>
+
+      {error && (
+        <p role="alert" className="error-message">
+          {error}
+        </p>
+      )}
 
       {/* Create Listing Form */}
       <form className="create-post-card" onSubmit={handleCreatePost}>
@@ -177,14 +223,19 @@ export default function PostsSection() {
           />
         </div>
 
-        <button type="submit" className="submit-btn">
-          Publish House Listing
+        <button
+          type="submit"
+          className="submit-btn"
+          disabled={submitting}
+        >
+          {submitting ? 'Publishing...' : 'Publish House Listing'}
         </button>
       </form>
 
-      {/* Posts Feed */}
+      {/* Listings Feed */}
       <div className="feed-toolbar">
         <h3>Available Houses ({filteredPosts.length})</h3>
+
         <input
           type="text"
           className="area-filter"
@@ -194,33 +245,58 @@ export default function PostsSection() {
         />
       </div>
 
-      {filteredPosts.length === 0 ? (
-        <p>No listings match that area yet. Try another search or post one above!</p>
+      {loading ? (
+        <p>Loading listings...</p>
+      ) : filteredPosts.length === 0 ? (
+        <p>
+          No listings match that area yet. Try another search or post one above!
+        </p>
       ) : (
         <div className="posts-list">
           {filteredPosts.map((post) => (
-            <article key={post.id} className="post-card">
-              <img className="post-photo" src={post.photo} alt={post.title} />
+            <article key={post._id} className="post-card">
+              <img
+                className="post-photo"
+                src={
+                  post.photo ||
+                  'https://placehold.co/600x400?text=No+Photo'
+                }
+                alt={post.title}
+              />
+
               <div className="post-top">
                 <h4 className="post-title">{post.title}</h4>
                 <span className="post-price">{post.price}</span>
               </div>
+
               <p className="post-location">📍 {post.area}</p>
+
               <p className="post-bedrooms">
-                🛏️ {post.bedrooms} {post.bedrooms === 1 ? 'bedroom' : 'bedrooms'}
+                🛏️ {post.bedrooms}{' '}
+                {post.bedrooms === 1 ? 'bedroom' : 'bedrooms'}
               </p>
+
               <p className="post-desc">{post.description}</p>
+
               <div className="post-footer">
                 <span>
-                  Posted by <strong>{post.author}</strong> • {post.createdAt}
+                  Posted by <strong>{post.author}</strong>
+                  {' • '}
+                  {post.createdAt
+                    ? new Date(post.createdAt).toLocaleDateString()
+                    : ''}
                 </span>
-                <span className="contact-badge">📞 {post.contact}</span>
+
+                <span className="contact-badge">
+                  📞 {post.contact || 'Contact unavailable'}
+                </span>
               </div>
-              <Comment postId={post.id} />
+
+              <Comment postId={post._id} />
             </article>
           ))}
         </div>
       )}
     </section>
-    );
+  );
 }
