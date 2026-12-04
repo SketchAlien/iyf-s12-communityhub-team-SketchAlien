@@ -47,7 +47,7 @@
 
 ## Wycliffe
 - **GitHub:** @wycliffe12
-- **Features Owned:** Slice 8 (Posts API)
+- **Features Owned:** Slice 8 (Listings API), Listings Frontend Integration
 
 ## Zubeda
 - **GitHub:** @zubedahassan01-creator
