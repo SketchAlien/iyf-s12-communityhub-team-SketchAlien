@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import './Posts.css';
+import Comment from '../Comment';
 
 const INITIAL_LISTINGS = [
   {
@@ -215,6 +216,7 @@ export default function PostsSection() {
                 </span>
                 <span className="contact-badge">📞 {post.contact}</span>
               </div>
+              <Comment postId={post.id} />
             </article>
           ))}
         </div>

@@ -89,13 +89,6 @@ function ResponsiveUI() {
             id="rentSmartNav"
             onKeyDown={handleMenuKeyDown}
           >
-            <a href="#home" onClick={closeMenu}>Home</a>
-            <a href="#properties" onClick={closeMenu}>Find Houses</a>
-            <a href="#about" onClick={closeMenu}>About</a>
-            <a href="#contact" onClick={closeMenu}>Contact</a>
-            <a href="#properties" className="nav-button" onClick={closeMenu}>
-              Explore Homes
-            </a>
           </div>
         </nav>
       </header>
@@ -210,27 +203,6 @@ function ResponsiveUI() {
           </p>
         </section>
 
-        <section className="about-section" id="about" aria-labelledby="about-title">
-          <div className="container about-content">
-            <div>
-              <p className="eyebrow">ABOUT RENTSMART</p>
-              <h2 id="about-title">Making House Hunting Easier</h2>
-            </div>
-            <p>
-              RentSmart is designed to make finding rental properties
-              easier. Explore available options, compare prices and
-              discover a home that suits your lifestyle.
-            </p>
-          </div>
-        </section>
-
-        <section className="contact-section container" id="contact" aria-labelledby="contact-title">
-          <h2 id="contact-title">Ready to Find Your Home?</h2>
-          <p>Start exploring rental options with RentSmart.</p>
-          <a href="#properties" className="primary-button">
-            Browse Properties
-          </a>
-        </section>
       </main>
 
       <footer className="footer">
@@ -246,12 +218,12 @@ function ResponsiveUI() {
             <h3>Quick Links</h3>
             <a href="#home">Home</a>
             <a href="#properties">Find Houses</a>
-            <a href="#about">About Us</a>
           </div>
 
           <div>
             <h3>Support</h3>
-            <a href="#contact">Contact</a>
+            <p>☎Phone: <a href= "tel: +254785818822">0785818822</a></p>
+            <p>📧Email: <a href="mailto:beslins@hotmail.com">belins@hotmail.com</a></p>
             <a href="#properties">Explore Homes</a>
           </div>
         </div>
