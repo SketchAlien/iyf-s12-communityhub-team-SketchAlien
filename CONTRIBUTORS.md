@@ -3,6 +3,16 @@
 ## Benny (Team Lead - SketchAlien)
 - **GitHub:** @SketchAlien
 - **Features Owned:** Slice 1 (Setup), Slice 12 (Tests)
+- **PRs I opened:**
+  - PR #16 - Docs: Updated README.md: https://github.com/SketchAlien/iyf-s12-communityhub-team-SketchAlien/pull/16
+  - PR 15: - Docs: Updated CONTRIBUTORS.md:  - PR #16 - Docs: Updated README.md: https://github.com/SketchAlien/iyf-s12-communityhub-team-SketchAlien/pull/16
+  - PR #14 - Setup, Navbar, styles folder, and backend structure: https://github.com/SketchAlien/iyf-s12-communityhub/pull/14
+  - PR #13 - Docs: TEAMGUIDE.md: https://github.com/SketchAlien/iyf-s12-communityhub/pull/13
+ 
+
+**Pull Requests**
+- [https://github.com/SketchAlien/iyf-s12-communityhub-team-SketchAlien/pull/13](Team Guide PR)
+- [https://github.com/SketchAlien/iyf-s12-communityhub-team-SketchAlien/pull/14](Setup PR)
 
 ## Philken
 - **GitHub:** @oluochfilken
@@ -15,12 +25,12 @@
 
 
 ## Beatrice
-- **GitHub:** @
+- **GitHub:** @beatrice77
 - **Features Owned:** Slice 9 (Comments UI)
 
 
 ## Eunice
-- **GitHub:** @@mwanzoidaya-hue
+- **GitHub:** @mwanzoidaya-hue
 - **Features Owned:** Slice 6 (Profile API)
 
 ## Grace
@@ -40,7 +50,7 @@
 - **Features Owned:** Slice 8 (Posts API)
 
 ## Zubeda
-- **GitHub:** @[zubedahassan01-creator
+- **GitHub:** @zubedahassan01-creator
 - **Features Owned:** Slice 10 (Comments API)
 
 ## Ivy

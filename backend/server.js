@@ -1,18 +1,16 @@
-const express = require('express');
-const mongoose = require('mongoose');
-const cors = require('cors');
-require('dotenv').config();
+require('dotenv').config({ quiet: true });
 
-const app = express();
-app.use(cors());
-app.use(express.json());
+const app = require('./src/app');
+const config = require('./src/config');
+const connectDB = require('./src/config/database');
 
-app.use('/api/profiles', require('./routes/profiles'));
+if (!config.mongoUri) {
+    console.error('Error: MONGODB_URI environment variable is required');
+    process.exit(1);
+}
 
-mongoose.connect(process.env.MONGO_URI)
-.then(() => console.log('MongoDB connected'))
-.catch(err => console.log(err));
-
-app.listen(5000, () => console.log('Server on 5000'));
-
-
+connectDB().then(() => {
+    app.listen(config.port, () => {
+        console.log(`Server running on port ${config.port}`);
+    });
+});
