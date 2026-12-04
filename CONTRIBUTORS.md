@@ -12,6 +12,10 @@
 - **GitHub:** @oluochfilken
 - **Features Owned:** Slice 2 (Responsive UI)
 
+**Pull Requests**
+- [Oluoch responsive UI (PR #20)](https://github.com/SketchAlien/iyf-s12-communityhub-team-SketchAlien/pull/20)
+- [Improve property search filtering (PR #26)](https://github.com/SketchAlien/iyf-s12-communityhub-team-SketchAlien/pull/26)
+
 
 ## Hannah
 - **GitHub:** @Hannah0611
