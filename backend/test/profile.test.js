@@ -1,8 +1,8 @@
+require('dotenv').config();
 const request = require('supertest');
 const mongoose = require('mongoose');
-const app = require('./app');
-const Profile = require('../../models/Profile');
-
+const app = require('../src/app');
+const Profile = require('../models/Profile');
 describe('Profile API', () => {
   const createdIds = [];
 
