@@ -8,8 +8,6 @@ app.use(express.json());
 
 app.use('/api/health', require('./routes/health'));
 app.use('/api/listings', require('../routes/listings'));
-app.use('/api/health', require('./routes/health'));
-app.use('/api/listings', require('../routes/listings'));
 app.use('/api/profiles', require('../routes/profiles'));
 
 app.use((req, res) => {
@@ -20,7 +18,14 @@ app.use((req, res) => {
 });
 
 app.use((error, req, res, next) => {
-    res.status(error.statusCode || 500).json({
+    if (error.name === 'ValidationError' || error.name === 'CastError') {
+        return res.status(400).json({
+            success: false,
+            message: error.message || 'Invalid request data'
+        });
+    }
+
+    return res.status(error.statusCode || 500).json({
         success: false,
         message: error.message || 'Internal server error'
     });
