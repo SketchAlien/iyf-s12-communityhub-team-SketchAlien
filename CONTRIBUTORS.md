@@ -32,6 +32,7 @@
 ## Eunice
 - **GitHub:** @mwanzoidaya-hue
 - **Features Owned:** Slice 6 (Profile API)
+- PR #33: https://github.com/SketchAlien/iyf-s12-communityhub-team-SketchAlien/pull/33
 
 ## Grace
 - **GitHub:** @gracesaigilu
