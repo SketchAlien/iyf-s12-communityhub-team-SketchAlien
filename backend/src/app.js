@@ -1,0 +1,26 @@
+const express = require('express');
+const cors = require('cors');
+
+const app = express();
+
+app.use(cors(require('./config/cors')));
+app.use(express.json());
+
+app.use('/api/health', require('./routes/health'));
+app.use('/api/listings', require('../routes/listings'));
+
+app.use((req, res) => {
+    res.status(404).json({
+        success: false,
+        message: 'Route not found'
+    });
+});
+
+app.use((error, req, res, next) => {
+    res.status(error.statusCode || 500).json({
+        success: false,
+        message: error.message || 'Internal server error'
+    });
+});
+
+module.exports = app;
