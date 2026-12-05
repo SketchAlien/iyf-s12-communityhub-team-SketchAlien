@@ -24,9 +24,9 @@
 
 
 ## Beatrice
-- **GitHub:** @beatrice77
+- **GitHub:** @beatrice770
 - **Features Owned:** Slice 9 (Comments UI)
-
+beatrice770-Comment UI (Pull Request)
 
 ## Eunice
 - **GitHub:** @mwanzoidaya-hue
