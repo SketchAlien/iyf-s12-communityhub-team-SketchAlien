@@ -40,6 +40,7 @@
 ## Rahab
 - **GitHub:** @rahabkungu
 - **Features Owned:** Slice 3 (Register/Login UI)
+- **PR I opened:** PR #21 https://github.com/SketchAlien/iyf-s12-communityhub-team-SketchAlien/pull/21
 - **PR I reviewed:** PR #18  https://github.com/SketchAlien/iyf-s12-communityhub-team-SketchAlien/pull/18
 
 ## Collins
