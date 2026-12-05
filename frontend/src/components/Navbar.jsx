@@ -1,13 +1,14 @@
+import { Link } from "react-router-dom";
 import './Navbar.css';
 
 function Navbar() {
   return (
     <nav>
-      <a href="/">Home</a> |{' '}
-      <a href="/register">Register</a> |{' '}
-      <a href="/login">Login</a> |{' '}
-      <a href="/profile">Profile</a> |{' '}
-      <a href="/listings">Listings</a>
+      <Link to="/">Home</Link>
+      <Link to="/register">Register</Link>
+      <Link to="/login">Login</Link>
+      <Link to="/profile">Profile</Link>
+      <Link to="/listings">Listings</Link>
     </nav>
   );
 }
