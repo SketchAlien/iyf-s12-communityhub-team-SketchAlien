@@ -1,7 +1,6 @@
 import './App.css';
 
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import Navbar from './components/Navbar';
 import ResponsiveUI from './ResponsiveUI';
 import LoginRegister from './Auth/LoginRegister';
 import PostsSection from './components/PostsSection/PostsSection';
@@ -11,7 +10,6 @@ import Profile from './Profile';
 function App() {
   return (
     <BrowserRouter>
-      <Navbar />
       <Routes>
         <Route path="/" element={<ResponsiveUI />} />
         <Route path="/home" element={<Home />} />
