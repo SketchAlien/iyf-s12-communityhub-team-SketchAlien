@@ -34,8 +34,13 @@
 - PR #33: https://github.com/SketchAlien/iyf-s12-communityhub-team-SketchAlien/pull/33
 
 ## Grace
+
 - **GitHub:** @gracesaigilu
 - **Features Owned:** Slice 7 (Posts UI)
+- **PRs I opened:**
+  - PR #19 - https://github.com/SketchAlien/iyf-s12-communityhub-team-SketchAlien/pull/19
+- **PRs I reviewed:**
+  - PR #20 (Oluoch responsive UI, approved) - https://github.com/SketchAlien/iyf-s12-communityhub-team-SketchAlien/pull/20
 
 ## Rahab
 - **GitHub:** @rahabkungu
