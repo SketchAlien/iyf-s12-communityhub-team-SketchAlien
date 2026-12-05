@@ -9,6 +9,7 @@ app.use(express.json());
 app.use('/api/health', require('./routes/health'));
 app.use('/api/listings', require('../routes/listings'));
 app.use('/api/profiles', require('../routes/profiles'));
+app.use('/api/comments', require('../routes/comments'));
 
 app.use((req, res) => {
     res.status(404).json({
