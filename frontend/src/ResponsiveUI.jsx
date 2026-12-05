@@ -89,6 +89,11 @@ function ResponsiveUI() {
             id="rentSmartNav"
             onKeyDown={handleMenuKeyDown}
           >
+            <a href="/" onClick={closeMenu}>Home</a>
+            <a href="/register" onClick={closeMenu}>Register</a>
+            <a href="/login" onClick={closeMenu}>Login</a>
+            <a href="/profile" onClick={closeMenu}>Profile</a>
+            <a href="/listings" onClick={closeMenu}>Listings</a>
           </div>
         </nav>
       </header>
