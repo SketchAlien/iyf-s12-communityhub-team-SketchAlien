@@ -1,4 +1,5 @@
 # CommunityHub Team Project - RentSmart
+**Live Demo:** https://iyf-s12-communityhub-team-sketch-al.vercel.app/
 
 ## The Problem
 Searching for a house requires physical searching from house to house, looking at adverts and social media postings. It is slow, tiring, and you still may not find what you want.
