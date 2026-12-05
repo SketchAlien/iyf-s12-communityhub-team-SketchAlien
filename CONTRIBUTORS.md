@@ -4,15 +4,14 @@
 - **GitHub:** @SketchAlien
 - **Features Owned:** Slice 1 (Setup), Slice 12 (Tests)
 - **PRs I opened:**
-  - PR #16 - Docs: Updated README.md: https://github.com/SketchAlien/iyf-s12-communityhub-team-SketchAlien/pull/16
-  - PR 15: - Docs: Updated CONTRIBUTORS.md:  - PR #16 - Docs: Updated README.md: https://github.com/SketchAlien/iyf-s12-communityhub-team-SketchAlien/pull/16
-  - PR #14 - Setup, Navbar, styles folder, and backend structure: https://github.com/SketchAlien/iyf-s12-communityhub/pull/14
-  - PR #13 - Docs: TEAMGUIDE.md: https://github.com/SketchAlien/iyf-s12-communityhub/pull/13
- 
-
-**Pull Requests**
-- [https://github.com/SketchAlien/iyf-s12-communityhub-team-SketchAlien/pull/13](Team Guide PR)
-- [https://github.com/SketchAlien/iyf-s12-communityhub-team-SketchAlien/pull/14](Setup PR)
+  - PR #36 - https://github.com/SketchAlien/iyf-s12-communityhub-team-SketchAlien/pull/37 
+  - PR #31 - https://github.com/SketchAlien/iyf-s12-communityhub-team-SketchAlien/pull/31 
+  - PR #30 - https://github.com/SketchAlien/iyf-s12-communityhub-team-SketchAlien/pull/30 
+  - PR #27 - https://github.com/SketchAlien/iyf-s12-communityhub-team-SketchAlien/pull/27
+  - PR #16 - https://github.com/SketchAlien/iyf-s12-communityhub-team-SketchAlien/pull/16
+  - PR 15: - https://github.com/SketchAlien/iyf-s12-communityhub-team-SketchAlien/pull/16
+  - PR #14 - https://github.com/SketchAlien/iyf-s12-communityhub/pull/14
+  - PR #13 - https://github.com/SketchAlien/iyf-s12-communityhub/pull/13
 
 ## Philken
 - **GitHub:** @oluochfilken
