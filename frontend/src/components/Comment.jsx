@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import './Comment.css';
+import Comment from '../Comment';
 
 function Comment({ postId, currentUser }) {
   const [comments, setComments] = useState([]);
