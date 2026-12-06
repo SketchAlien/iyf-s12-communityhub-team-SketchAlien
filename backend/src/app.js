@@ -7,6 +7,7 @@ app.use(cors(require('./config/cors')));
 app.use(express.json());
 
 app.use('/api/health', require('./routes/health'));
+app.use('/api/auth', require('../routes/auth'));
 app.use('/api/listings', require('../routes/listings'));
 app.use('/api/profiles', require('../routes/profiles'));
 app.use('/api/comments', require('../routes/comments'));
