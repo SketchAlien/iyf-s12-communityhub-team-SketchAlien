@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import './LoginRegister.css';
+import { useNavigate } from 'react-router-dom';
+const navigate = useNavigate();
 
 export default function LoginRegister({ initialIsRegister = false }) {
   const [isRegister, setIsRegister] = useState(initialIsRegister);
@@ -103,9 +105,12 @@ export default function LoginRegister({ initialIsRegister = false }) {
 
         const data = await response.json().catch(() => ({}));
 
-        if (response.ok) {
-          alert('Logged in successfully!');
-          console.log('Auth data received:', data);
+      if (response.ok) {
+         if (data.token) localStorage.setItem('token', data.token);
+         if (data.user) localStorage.setItem('user', JSON.stringify(data.user));
+         alert('Logged in successfully!');
+         navigate('/listings');
+      }
         } else {
           alert(data.message || 'Invalid email or password.');
         }
