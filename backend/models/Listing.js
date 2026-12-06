@@ -43,6 +43,11 @@ const listingSchema = new mongoose.Schema(
       default: "Community Member",
       trim: true,
     },
+    ownerId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      index: true,
+    },
   },
   {
     timestamps: true,

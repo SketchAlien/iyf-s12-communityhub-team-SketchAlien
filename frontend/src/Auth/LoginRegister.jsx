@@ -1,7 +1,10 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import './LoginRegister.css';
+import { saveSession } from './session';
 
 export default function LoginRegister({ initialIsRegister = false }) {
+  const navigate = useNavigate();
   const [isRegister, setIsRegister] = useState(initialIsRegister);
   const [formData, setFormData] = useState({
     fullName: '',
@@ -104,8 +107,17 @@ export default function LoginRegister({ initialIsRegister = false }) {
         const data = await response.json().catch(() => ({}));
 
         if (response.ok) {
-          alert('Logged in successfully!');
-          console.log('Auth data received:', data);
+          if (
+            typeof data.token !== 'string' ||
+            !data.token ||
+            !data.user ||
+            !['tenant', 'landlord'].includes(data.user.role)
+          ) {
+            alert('Login succeeded, but the server did not return session data.');
+            return;
+          }
+          saveSession(data);
+          navigate('/listings');
         } else {
           alert(data.message || 'Invalid email or password.');
         }

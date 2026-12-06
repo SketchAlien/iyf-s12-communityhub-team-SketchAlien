@@ -20,6 +20,7 @@ app.use((req, res) => {
 });
 
 app.use((error, req, res, next) => {
+    console.error(error);
     if (error.name === 'ValidationError' || error.name === 'CastError') {
         return res.status(400).json({
             success: false,
@@ -29,7 +30,9 @@ app.use((error, req, res, next) => {
 
     return res.status(error.statusCode || 500).json({
         success: false,
-        message: error.message || 'Internal server error'
+        message: error.statusCode && error.statusCode < 500
+            ? error.message
+            : 'Internal server error'
     });
 });
 

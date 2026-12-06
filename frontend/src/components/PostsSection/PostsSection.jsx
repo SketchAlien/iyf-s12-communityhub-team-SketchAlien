@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import './Posts.css';
 import Comment from '../Comment';
+import { clearSession, getSession } from '../../Auth/session';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
 
@@ -11,6 +12,7 @@ export default function PostsSection() {
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
+  const [session, setSession] = useState(getSession);
 
   // Form states
   const [title, setTitle] = useState('');
@@ -71,13 +73,13 @@ export default function PostsSection() {
         photo: photo.trim(),
         contact: contact.trim(),
         description: description.trim(),
-        author: 'Community Member',
       };
 
       const response = await fetch(`${API_URL}/api/listings`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          Authorization: `Bearer ${session.token}`,
         },
         body: JSON.stringify(newListing),
       });
@@ -85,6 +87,10 @@ export default function PostsSection() {
       const result = await response.json();
 
       if (!response.ok || !result.success) {
+        if (response.status === 401) {
+          clearSession();
+          setSession(null);
+        }
         throw new Error(result.message || 'Failed to publish listing');
       }
 
@@ -108,6 +114,11 @@ export default function PostsSection() {
     }
   };
 
+  const handleLogout = () => {
+    clearSession();
+    setSession(null);
+  };
+
   const filteredPosts = posts.filter(
     (post) =>
       post.area.toLowerCase().includes(searchArea.toLowerCase()) ||
@@ -122,6 +133,11 @@ export default function PostsSection() {
           Browse verified apartments and houses or post a vacant unit
           in your area.
         </p>
+        {session && (
+          <button type="button" onClick={handleLogout}>
+            Log out
+          </button>
+        )}
       </div>
 
       {error && (
@@ -130,107 +146,120 @@ export default function PostsSection() {
         </p>
       )}
 
-      {/* Create Listing Form */}
-      <form className="create-post-card" onSubmit={handleCreatePost}>
-        <h3>Post a Vacant House / Apartment</h3>
+      {session?.role === 'landlord' ? (
+        <form className="create-post-card" onSubmit={handleCreatePost}>
+          <h3>Post a Vacant House / Apartment</h3>
 
-        <div className="form-grid">
+          <div className="form-grid">
+            <div className="form-group">
+              <label htmlFor="post-title">House Title *</label>
+              <input
+                id="post-title"
+                type="text"
+                placeholder="e.g., 1 Bedroom Apartment"
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                required
+              />
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="post-area">Area / Location *</label>
+              <input
+                id="post-area"
+                type="text"
+                placeholder="e.g., Westlands, Nairobi"
+                value={area}
+                onChange={(e) => setArea(e.target.value)}
+                required
+              />
+            </div>
+          </div>
+
+          <div className="form-grid">
+            <div className="form-group">
+              <label htmlFor="post-price">Monthly Rent *</label>
+              <input
+                id="post-price"
+                type="text"
+                placeholder="e.g., Ksh 25,000 / mo"
+                value={price}
+                onChange={(e) => setPrice(e.target.value)}
+                required
+              />
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="post-contact">Contact Phone / Email</label>
+              <input
+                id="post-contact"
+                type="text"
+                placeholder="e.g., 0700 123 456"
+                value={contact}
+                onChange={(e) => setContact(e.target.value)}
+              />
+            </div>
+          </div>
+
+          <div className="form-grid">
+            <div className="form-group">
+              <label htmlFor="post-bedrooms">Bedrooms *</label>
+              <input
+                id="post-bedrooms"
+                type="number"
+                min="0"
+                placeholder="e.g., 2"
+                value={bedrooms}
+                onChange={(e) => setBedrooms(e.target.value)}
+                required
+              />
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="post-photo">Photo URL</label>
+              <input
+                id="post-photo"
+                type="url"
+                placeholder="https://..."
+                value={photo}
+                onChange={(e) => setPhoto(e.target.value)}
+              />
+            </div>
+          </div>
+
           <div className="form-group">
-            <label htmlFor="post-title">House Title *</label>
-            <input
-              id="post-title"
-              type="text"
-              placeholder="e.g., 1 Bedroom Apartment"
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
+            <label htmlFor="post-desc">House Description *</label>
+            <textarea
+              id="post-desc"
+              rows="3"
+              placeholder="Describe water availability, security, deposit terms, and nearby landmarks..."
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
               required
             />
           </div>
 
-          <div className="form-group">
-            <label htmlFor="post-area">Area / Location *</label>
-            <input
-              id="post-area"
-              type="text"
-              placeholder="e.g., Westlands, Nairobi"
-              value={area}
-              onChange={(e) => setArea(e.target.value)}
-              required
-            />
-          </div>
+          <button
+            type="submit"
+            className="submit-btn"
+            disabled={submitting}
+          >
+            {submitting ? 'Publishing...' : 'Publish House Listing'}
+          </button>
+        </form>
+      ) : (
+        <div className="create-post-card">
+          <h3>Post a Vacant House / Apartment</h3>
+          {session ? (
+            <p>Only landlord accounts can post listings.</p>
+          ) : (
+            <p>
+              <a href="/login">Log in or register as a landlord</a> to post a
+              listing.
+            </p>
+          )}
         </div>
-
-        <div className="form-grid">
-          <div className="form-group">
-            <label htmlFor="post-price">Monthly Rent *</label>
-            <input
-              id="post-price"
-              type="text"
-              placeholder="e.g., Ksh 25,000 / mo"
-              value={price}
-              onChange={(e) => setPrice(e.target.value)}
-              required
-            />
-          </div>
-
-          <div className="form-group">
-            <label htmlFor="post-contact">Contact Phone / Email</label>
-            <input
-              id="post-contact"
-              type="text"
-              placeholder="e.g., 0700 123 456"
-              value={contact}
-              onChange={(e) => setContact(e.target.value)}
-            />
-          </div>
-        </div>
-
-        <div className="form-grid">
-          <div className="form-group">
-            <label htmlFor="post-bedrooms">Bedrooms *</label>
-            <input
-              id="post-bedrooms"
-              type="number"
-              min="0"
-              placeholder="e.g., 2"
-              value={bedrooms}
-              onChange={(e) => setBedrooms(e.target.value)}
-              required
-            />
-          </div>
-
-          <div className="form-group">
-            <label htmlFor="post-photo">Photo URL</label>
-            <input
-              id="post-photo"
-              type="url"
-              placeholder="https://..."
-              value={photo}
-              onChange={(e) => setPhoto(e.target.value)}
-            />
-          </div>
-        </div>
-
-        <div className="form-group">
-          <label htmlFor="post-desc">House Description *</label>
-          <textarea
-            id="post-desc"
-            rows="3"
-            placeholder="Describe water availability, security, deposit terms, and nearby landmarks..."
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-            required
-          />
-        </div>
-
-        <button
-          type="submit"
-          className="submit-btn"
-          disabled={submitting}
-        >
-          {submitting ? 'Publishing...' : 'Publish House Listing'}
-        </button>
-      </form>
+      )}
 
       {/* Listings Feed */}
       <div className="feed-toolbar">

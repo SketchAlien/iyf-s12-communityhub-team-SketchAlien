@@ -2,6 +2,7 @@ const express = require('express');
 const mongoose = require('mongoose');
 const Comment = require('../models/Comment');
 const Listing = require('../models/Listing');
+const { requireAuth } = require('../middleware/auth');
 
 const router = express.Router();
 
@@ -31,9 +32,9 @@ router.get('/', async (req, res) => {
 });
 
 // CREATE a comment for a listing
-router.post('/', async (req, res) => {
+router.post('/', requireAuth, async (req, res) => {
   try {
-    const { postId, author, text } = req.body || {};
+    const { postId, text } = req.body || {};
 
     if (typeof postId !== 'string' || typeof text !== 'string' || !text.trim()) {
       return res.status(400).json({
@@ -52,7 +53,8 @@ router.post('/', async (req, res) => {
 
     const comment = await Comment.create({
       postId,
-      author: typeof author === 'string' && author.trim() ? author.trim() : 'Guest',
+      author: req.user.name,
+      userId: req.user.id,
       text: text.trim(),
     });
 
@@ -70,10 +72,21 @@ router.post('/', async (req, res) => {
 });
 
 // DELETE a comment
-router.delete('/:id', async (req, res) => {
+router.delete('/:id', requireAuth, async (req, res) => {
   try {
     if (!isValidId(req.params.id)) {
       return res.status(400).json({ success: false, message: 'Invalid comment ID' });
+    }
+
+    const existingComment = await Comment.findById(req.params.id);
+    if (!existingComment) {
+      return res.status(404).json({ success: false, message: 'Comment not found' });
+    }
+    if (!existingComment.userId || existingComment.userId.toString() !== req.user.id) {
+      return res.status(403).json({
+        success: false,
+        message: 'You can only delete your own comments',
+      });
     }
 
     const comment = await Comment.findByIdAndDelete(req.params.id);

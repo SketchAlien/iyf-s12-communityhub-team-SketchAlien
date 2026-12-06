@@ -75,7 +75,7 @@ cd iyf-s12-communityhub-team-SketchAlien
 cd backend
 npm install
 cp .env.example .env   # then fill in your values
-npm start              # TODO: confirm the command in backend/package.json "scripts"
+npm start
 ```
 
 **Frontend**
@@ -88,8 +88,14 @@ npm run dev
 ### Environment variables
 | Variable | Where | Purpose |
 |---|---|---|
-| `VITE_API_URL` | frontend | Address of the backend API |
-| TODO: copy the names from `backend/.env.example` | backend | e.g. database connection |
+| `VITE_API_URL` | frontend | Backend base URL, without `/api` |
+| `MONGODB_URI` | backend | MongoDB connection string |
+| `JWT_SECRET` | backend | Random signing secret of at least 32 characters |
+| `JWT_EXPIRES_IN` | backend | Token lifetime (defaults to `7d`) |
+| `PORT` | backend | HTTP port (defaults to `3000`) |
+| `FRONTEND_URL` | backend | Deployed frontend origin allowed by CORS |
+
+Protected API operations require the bearer token returned by login. Only landlord accounts can create listings; listing owners can update or delete their listings, and comment owners can delete their comments. Public profile responses omit email and phone; authenticated users can request contact details for profiles linked to their account.
 
 ## Project Structure
 
