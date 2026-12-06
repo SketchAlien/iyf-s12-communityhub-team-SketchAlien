@@ -1,43 +1,59 @@
 
 const express = require('express');
-const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 
 const router = express.Router();
 
-// REGISTER
-router.post('/register', async (req, res) => {
-    try {
-        const { email, password, role } = req.body;
-
-        if (!email || !password) {
-            return res.status(400).json({
-                success: false,
-                message: 'Email and password are required'
-            });
+function createToken(user) {
+    return jwt.sign(
+        {
+            id: user._id,
+            role: user.role
+        },
+        process.env.JWT_SECRET,
+        {
+            expiresIn: process.env.JWT_EXPIRES_IN || '7d'
         }
+    );
+}
 
-        if (password.length < 8) {
-            return res.status(400).json({
-                success: false,
-                message: 'Password must be at least 8 characters long'
-            });
-        }
+router.post('/register', async (req, res, next) => {
+    const { name, email, password, role } = req.body || {};
 
-        if (role && !['landlord', 'tenant'].includes(role)) {
-            return res.status(400).json({
-                success: false,
-                message: 'Role must be landlord or tenant'
-            });
-        }
-
-        const normalizedEmail = email.trim().toLowerCase();
-        const userRole = role || 'tenant';
-
-        const existingUser = await User.findOne({
-            email: normalizedEmail
+    if (typeof name !== 'string' || !name.trim()) {
+        return res.status(400).json({
+            success: false,
+            message: 'Name is required'
         });
+    }
+
+    if (typeof email !== 'string' || !email.trim() || typeof password !== 'string') {
+        return res.status(400).json({
+            success: false,
+            message: 'Email and password are required'
+        });
+    }
+
+    if (password.length < 8) {
+        return res.status(400).json({
+            success: false,
+            message: 'Password must be at least 8 characters long'
+        });
+    }
+
+    if (role !== undefined && !['landlord', 'tenant'].includes(role)) {
+        return res.status(400).json({
+            success: false,
+            message: 'Role must be landlord or tenant'
+        });
+    }
+
+    const normalizedEmail = email.trim().toLowerCase();
+    const userRole = role || 'tenant';
+
+    try {
+        const existingUser = await User.findOne({ email: normalizedEmail });
 
         if (existingUser) {
             return res.status(409).json({
@@ -46,61 +62,49 @@ router.post('/register', async (req, res) => {
             });
         }
 
-        const hashedPassword = await bcrypt.hash(password, 10);
-
         const newUser = await User.create({
+            name: name.trim(),
             email: normalizedEmail,
-            password: hashedPassword,
+            password,
             role: userRole
         });
-
-        const token = jwt.sign(
-            {
-                id: newUser._id,
-                role: newUser.role
-            },
-            process.env.JWT_SECRET,
-            {
-                expiresIn: process.env.JWT_EXPIRES_IN || '7d'
-            }
-        );
 
         return res.status(201).json({
             success: true,
             message: 'Registration successful',
-            token,
+            token: createToken(newUser),
             user: {
                 id: newUser._id,
+                name: newUser.name,
                 email: newUser.email,
                 role: newUser.role
             }
         });
-
     } catch (error) {
-        res.status(500).json({
-            success: false,
-            message: 'Server error during registration'
-        });
+        if (error.code === 11000) {
+            return res.status(409).json({
+                success: false,
+                message: 'Email is already registered'
+            });
+        }
+        return next(error);
     }
 });
 
-// LOGIN
-router.post('/login', async (req, res) => {
-    try {
-        const { email, password } = req.body;
+router.post('/login', async (req, res, next) => {
+    const { email, password } = req.body || {};
 
-        if (!email || !password) {
-            return res.status(400).json({
-                success: false,
-                message: 'Email and password are required'
-            });
-        }
-
-        const normalizedEmail = email.trim().toLowerCase();
-
-        const user = await User.findOne({
-            email: normalizedEmail
+    if (typeof email !== 'string' || !email.trim() || typeof password !== 'string' || !password) {
+        return res.status(400).json({
+            success: false,
+            message: 'Email and password are required'
         });
+    }
+
+    const normalizedEmail = email.trim().toLowerCase();
+
+    try {
+        const user = await User.findOne({ email: normalizedEmail }).select('+password');
 
         if (!user) {
             return res.status(401).json({
@@ -109,45 +113,26 @@ router.post('/login', async (req, res) => {
             });
         }
 
-        const isPasswordCorrect = await bcrypt.compare(
-            password,
-            user.password
-        );
-
-        if (!isPasswordCorrect) {
+        if (!(await user.comparePassword(password))) {
             return res.status(401).json({
                 success: false,
                 message: 'Invalid email or password'
             });
         }
 
-        const token = jwt.sign(
-            {
-                id: user._id,
-                role: user.role
-            },
-            process.env.JWT_SECRET,
-            {
-                expiresIn: process.env.JWT_EXPIRES_IN || '7d'
-            }
-        );
-
         return res.status(200).json({
             success: true,
             message: 'Login successful',
-            token,
+            token: createToken(user),
             user: {
                 id: user._id,
+                name: user.name,
                 email: user.email,
                 role: user.role
             }
         });
-
     } catch (error) {
-        res.status(500).json({
-            success: false,
-            message: 'Server error during login'
-        });
+        return next(error);
     }
 });
 
