@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import './LoginRegister.css';
 
 export default function LoginRegister({ initialIsRegister = false }) {
@@ -15,6 +16,7 @@ export default function LoginRegister({ initialIsRegister = false }) {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const navigate = useNavigate();
 
   const [passwordErrors, setPasswordErrors] = useState({
     hasLength: false,
@@ -79,18 +81,11 @@ export default function LoginRegister({ initialIsRegister = false }) {
         const data = await response.json().catch(() => ({}));
 
         if (response.ok) {
-          alert('Registration successful! Please log in.');
-          setIsRegister(false);
-        } else {
-          alert(data.message || 'Registration failed.');
-        }
-      } catch (err) {
-        console.error('Network error:', err);
-        alert('Unable to connect to the backend server.');
-      } finally {
-        setIsLoading(false);
-      }
-    } else {
+          if (data.token) localStorage.setItem('token', data.token);
+          if (data.user) localStorage.setItem('user', JSON.stringify(data.user));
+          alert('Logged in successfully!');
+          navigate('/listings');
+       } else {
       try {
         const response = await fetch(`${API_URL}/api/auth/login`, {
           method: 'POST',
