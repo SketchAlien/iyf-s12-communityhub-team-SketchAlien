@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from 'react';
 import './Posts.css';
-import Comment from '../components/Comment';
+import Comment from '../Comment';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
 
