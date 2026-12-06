@@ -1,36 +1,15 @@
-# Wiring the database into the API (for whoever owns server.js and app.js)
+# Backend wiring
 
-Slice 11 adds the files below and does not edit the API code, so nothing conflicts.
-Once the API exists (Slice 1 setup, Slices 4, 6, 8, 10), add these few lines.
+`server.js` loads environment variables, validates `MONGODB_URI` and `JWT_SECRET`, connects to MongoDB, and starts the Express app in `src/app.js`.
 
-Install: `npm install express mongoose dotenv cors`
+The app mounts these API routes:
 
-### server.js
+- `/api/auth` for registration and login
+- `/api/listings` for public listing reads and authenticated landlord writes
+- `/api/profiles` for public, sanitized reads and authenticated profile creation
+- `/api/comments` for public reads and authenticated comment creation
+- `/api/health` for service and database health
 
-```js
-require('dotenv').config({ quiet: true });
-const app = require('./src/app');
-const config = require('./src/config');
-const connectDB = require('./src/config/database');
+Login returns a signed JWT. Send it on protected requests as `Authorization: Bearer <token>`. The API verifies the token and reloads the account from MongoDB before applying role and ownership checks. Profile contact fields are returned only to the authenticated user whose account is linked to that profile; legacy profiles without an account link remain sanitized.
 
-for (const name of ['MONGODB_URI', 'JWT_SECRET']) {
-    if (!process.env[name]) {
-        console.error(`Error: ${name} environment variable is required`);
-        process.exit(1);
-    }
-}
-
-connectDB().then(() => {
-    app.listen(config.port, () => console.log(`Server running on port ${config.port}`));
-});
-```
-
-### src/app.js
-
-```js
-const cors = require('cors');
-app.use(cors(require('./config/cors')));          // before the routes
-app.use('/api/health', require('./routes/health'));
-```
-
-**package.json** scripts: `"start": "node server.js"`
+Configure local values in `backend/.env`; never commit that file. `backend/.env.example` lists the required variables.

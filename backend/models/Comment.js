@@ -14,6 +14,11 @@ const commentSchema = new mongoose.Schema(
       maxlength: [100, 'Author name must be at most 100 characters'],
       default: 'Guest',
     },
+    userId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+      index: true,
+    },
     text: {
       type: String,
       required: [true, 'Comment text is required'],

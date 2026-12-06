@@ -2,6 +2,7 @@ const express = require('express');
 const mongoose = require('mongoose');
 const router = express.Router();
 const Profile = require('../models/Profile');
+const { optionalAuth, requireAuth } = require('../middleware/auth');
 
 const ALLOWED_CREATE_FIELDS = [
   'name',
@@ -24,21 +25,19 @@ function pickAllowedFields(body) {
 }
 
 function canViewPII(req, profile) {
-  const callerRole = req.header('x-user-role');
-  const callerEmail = (req.header('x-user-email') || '').trim().toLowerCase();
   const wantsContact = req.query.includeContact === 'true';
-
-  if (callerRole === 'admin') {
-    return true;
-  }
-  if (wantsContact && callerEmail && profile.email && callerEmail === profile.email.toLowerCase()) {
-    return true;
-  }
-  return false;
+  const profileUserId = profile.userId && profile.userId.toString();
+  return Boolean(
+    wantsContact &&
+    req.user &&
+    profileUserId &&
+    profileUserId === req.user.id
+  );
 }
 
 function sanitizeProfile(profileDoc, includePII) {
   const obj = profileDoc.toObject ? profileDoc.toObject() : { ...profileDoc };
+  delete obj.userId;
   if (!includePII) {
     delete obj.email;
     delete obj.phone;
@@ -54,7 +53,7 @@ function sendValidationError(res, err) {
   });
 }
 
-router.get('/', async (req, res, next) => {
+router.get('/', optionalAuth, async (req, res, next) => {
   try {
     const profiles = await Profile.find();
     const sanitized = profiles.map((p) => sanitizeProfile(p, canViewPII(req, p)));
@@ -64,7 +63,7 @@ router.get('/', async (req, res, next) => {
   }
 });
 
-router.get('/:id', async (req, res, next) => {
+router.get('/:id', optionalAuth, async (req, res, next) => {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) {
       return res.status(400).json({
@@ -93,12 +92,13 @@ router.get('/:id', async (req, res, next) => {
   }
 });
 
-router.post('/', async (req, res, next) => {
+router.post('/', requireAuth, async (req, res, next) => {
   try {
     const data = pickAllowedFields(req.body || {});
-    if (data.role === undefined) {
-      data.role = 'tenant';
-    }
+    data.name = req.user.name;
+    data.email = req.user.email;
+    data.role = req.user.role;
+    data.userId = req.user.id;
 
     const profile = new Profile(data);
     await profile.save();

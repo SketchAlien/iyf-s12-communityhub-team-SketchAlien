@@ -1,12 +1,29 @@
 require('dotenv').config();
 const request = require('supertest');
 const mongoose = require('mongoose');
+const jwt = require('jsonwebtoken');
 const app = require('../src/app');
 const Profile = require('../models/Profile');
+const User = require('../models/User');
 describe('Profile API', () => {
   const createdIds = [];
+  const createdUserIds = [];
+  const testSecret = 'test-secret-with-at-least-32-characters';
+  const originalJwtSecret = process.env.JWT_SECRET;
+
+  async function createAuthHeader(name, email, role = 'tenant') {
+    const user = await User.create({
+      name,
+      email,
+      password: 'StrongPass123!',
+      role,
+    });
+    createdUserIds.push(user._id);
+    return `Bearer ${jwt.sign({ id: user._id.toString() }, testSecret)}`;
+  }
 
   beforeAll(async () => {
+    process.env.JWT_SECRET = testSecret;
     if (mongoose.connection.readyState === 0) {
       const uri = process.env.MONGODB_URI || process.env.MONGO_URI;
       if (!uri) {
@@ -21,16 +38,27 @@ describe('Profile API', () => {
       await Profile.deleteMany({ _id: { $in: createdIds } });
       createdIds.length = 0;
     }
+    if (createdUserIds.length > 0) {
+      await User.deleteMany({ _id: { $in: createdUserIds } });
+      createdUserIds.length = 0;
+    }
   });
 
   afterAll(async () => {
     await mongoose.connection.close();
+    if (originalJwtSecret === undefined) {
+      delete process.env.JWT_SECRET;
+    } else {
+      process.env.JWT_SECRET = originalJwtSecret;
+    }
   });
 
   describe('POST /api/profiles', () => {
     test('creates a valid profile and returns 201', async () => {
+      const authorization = await createAuthHeader('Amina Wanjiku', 'amina@example.com');
       const res = await request(app)
         .post('/api/profiles')
+        .set('Authorization', authorization)
         .send({
           name: 'Amina Wanjiku',
           role: 'tenant',
@@ -49,22 +77,24 @@ describe('Profile API', () => {
     });
 
     test('rejects missing required fields with 400', async () => {
+      const authorization = await createAuthHeader('Incomplete Profile', 'incomplete@example.com');
       const res = await request(app)
         .post('/api/profiles')
+        .set('Authorization', authorization)
         .send({ name: 'Incomplete Profile' });
 
       expect(res.statusCode).toBe(400);
       expect(res.body.success).toBe(false);
     });
 
-    test('rejects invalid email, phone, or role with 400', async () => {
+    test('rejects an invalid phone number with 400', async () => {
+      const authorization = await createAuthHeader('Invalid User', 'invalid@example.com');
       const res = await request(app)
         .post('/api/profiles')
+        .set('Authorization', authorization)
         .send({
           name: 'Invalid User',
-          role: 'superuser',
           phone: '123',
-          email: 'not-an-email',
         });
 
       expect(res.statusCode).toBe(400);
@@ -74,8 +104,14 @@ describe('Profile API', () => {
 
   describe('GET /api/profiles', () => {
     test('retrieves profiles and hides email/phone from public callers', async () => {
+      const authorization = await createAuthHeader(
+        'David Otieno',
+        'david@example.com',
+        'landlord'
+      );
       const createRes = await request(app)
         .post('/api/profiles')
+        .set('Authorization', authorization)
         .send({
           name: 'David Otieno',
           role: 'landlord',

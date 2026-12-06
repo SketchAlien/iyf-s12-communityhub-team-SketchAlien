@@ -2,6 +2,7 @@
 const express = require("express");
 const mongoose = require("mongoose");
 const Listing = require("../models/Listing");
+const { requireAuth, requireRole } = require("../middleware/auth");
 
 const router = express.Router();
 
@@ -55,7 +56,7 @@ router.get("/:id", async (req, res) => {
 });
 
 // CREATE a listing
-router.post("/", async (req, res) => {
+router.post("/", requireAuth, requireRole("landlord"), async (req, res) => {
   try {
     const {
       title,
@@ -65,8 +66,7 @@ router.post("/", async (req, res) => {
       photo,
       description,
       contact,
-      author,
-    } = req.body;
+    } = req.body || {};
 
     if (
       !title?.trim() ||
@@ -92,7 +92,8 @@ router.post("/", async (req, res) => {
       photo,
       description,
       contact,
-      author,
+      author: req.user.name,
+      ownerId: req.user.id,
     });
 
     res.status(201).json({
@@ -116,12 +117,26 @@ router.post("/", async (req, res) => {
 });
 
 // UPDATE a listing
-router.put("/:id", async (req, res) => {
+router.put("/:id", requireAuth, async (req, res) => {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) {
       return res.status(400).json({
         success: false,
         message: "Invalid listing ID",
+      });
+    }
+
+    const existingListing = await Listing.findById(req.params.id);
+    if (!existingListing) {
+      return res.status(404).json({
+        success: false,
+        message: "Listing not found",
+      });
+    }
+    if (!existingListing.ownerId || existingListing.ownerId.toString() !== req.user.id) {
+      return res.status(403).json({
+        success: false,
+        message: "You can only update your own listings",
       });
     }
 
@@ -133,7 +148,6 @@ router.put("/:id", async (req, res) => {
       "photo",
       "description",
       "contact",
-      "author",
     ];
 
     const updates = {};
@@ -189,12 +203,26 @@ router.put("/:id", async (req, res) => {
 });
 
 // DELETE a listing
-router.delete("/:id", async (req, res) => {
+router.delete("/:id", requireAuth, async (req, res) => {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) {
       return res.status(400).json({
         success: false,
         message: "Invalid listing ID",
+      });
+    }
+
+    const existingListing = await Listing.findById(req.params.id);
+    if (!existingListing) {
+      return res.status(404).json({
+        success: false,
+        message: "Listing not found",
+      });
+    }
+    if (!existingListing.ownerId || existingListing.ownerId.toString() !== req.user.id) {
+      return res.status(403).json({
+        success: false,
+        message: "You can only delete your own listings",
       });
     }
 
